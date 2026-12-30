@@ -1,4 +1,4 @@
-const apiKey = '9e82c4e7eed8d47feb3f1e10d55426ce'; // Substitua com sua chave da API do OpenWeatherMap
+const apiKey = ''; // Coloque aqui a sua chave do OpenWeatherMap e não envie para o GitHub
 const cidade = 'Manaus'; // Altere para a cidade desejada
 
 // Elementos do DOM
@@ -7,6 +7,10 @@ const weatherIcon = document.getElementById('weather-icon');
 
 // Função para buscar dados climáticos
 async function fetchWeatherData() {
+    if (!apiKey) {
+        weatherContainer.innerHTML = '<p>Clima indisponível no momento.</p>';
+        return;
+    }
     try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cidade}&appid=${apiKey}&lang=pt_br&units=metric`);
         if (!response.ok) throw new Error('Erro ao buscar dados climáticos');
